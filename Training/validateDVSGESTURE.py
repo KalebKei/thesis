@@ -54,7 +54,7 @@ if(args.encoding == 0):
 elif(args.encoding == 1):
     transform = encodings.voxel_grids_transform
     encoding = "voxel_grid"
-    checkpoint_file = "VoxelGrids"
+    checkpoint_file = "EventBins"
 elif(args.encoding == 2):
     transform = encodings.dct_transform
     encoding = "dct"
@@ -66,10 +66,10 @@ elif(args.encoding == 3):
 elif(args.encoding == 4):
     transform = encodings.interpolated_voxel_grid_transform
     encoding = "interp_voxel_grid"
-    checkpoint_file = "InterpolatedVoxelGrids"
+    checkpoint_file = "PolarizedVoxelGrids"
 
 # Model type
-if(args.model > 3):
+if(args.model > 2):
     sys.exit(f"Error, incorrect model type: {args.model}")
 if(args.model == 0):
     model = SNNModel_Gesture()
@@ -77,9 +77,6 @@ if(args.model == 0):
 elif(args.model == 1):
     model = WaveletModel_Gesture()
     model_type = "FrontEndWaveletSNN"
-elif(args.model == 2):
-    # model = WaveletPerceptronModel_GesSNNModel_Gesture()
-    model_type = "FrontEndWaveletPerceptronSNN"
 else:
     model = IntegratedWaveletBlockModel_Gesture()
     model_type = "IntegratedWaveletSNN"

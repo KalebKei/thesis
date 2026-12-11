@@ -165,7 +165,9 @@ class IntegratedWaveletBlockModel(nn.Module):
         self.block = WaveletBlock(c2, haar_factory, tau)
         self.head_lif = LIFNeuron(tau)
         self.fc1 = nn.Linear(c2, num_classes)
-        self.lif_out = LIFNeuron(tau) if readout == "spikes" else None
+        # self.lif_out = LIFNeuron(tau) if readout == "spikes" else None
+        self.lif_out = LeakyReadout(beta=0.9)
+
 
     def forward(self, frames):
         if frames.ndim != 5 or frames.shape[2] != self.in_channels:

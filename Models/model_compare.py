@@ -73,6 +73,8 @@ for model in models:
     trainable_params = sum(
         p.numel() for p in model.parameters() if p.requires_grad
     )
+    if(debug):
+        print(f"Model {model_type[i]} architecture: {model}")
 
     print(f"Trainable parameters for {model_type[i]} model: {trainable_params:,}")
     i += 1

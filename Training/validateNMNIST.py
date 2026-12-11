@@ -23,7 +23,7 @@ import Encodings.nmnistencodings as encodings
 debug = False
 plot = False
 encoding = ""
-batch_size = 32
+batch_size = 400
 model_type = ""
 # setup args
 parser = argparse.ArgumentParser(description="Training for NMNIST SNN models.")
@@ -32,7 +32,7 @@ parser.add_argument("encoding", type=int, help="Encoding type. 0: spiketrain, 1:
 parser.add_argument("model", type=int, help="Model type for training. 0: traditional snn, 1: front-end 2d haar wavelet snn")
 parser.add_argument("model_filename", default="", help="Filename for model to validate.")
 parser.add_argument("model_hist_filename", default="", help="Filename of the model's history to validate.")
-parser.add_argument("-bs", "--batch_size", type=int, default=32, help="Batch size used during training model.")
+parser.add_argument("-bs", "--batch_size", type=int, default=400, help="Batch size used during testing the model.")
 parser.add_argument("-d", "--debug", action="store_true", help="Enable debug output")
 parser.add_argument("-p", "--plot", action="store_true", help="Enable plotting after training")
 parser.add_argument("-g", "--gpu", action="store_true", help="Enable gpu acceleration")
@@ -53,7 +53,7 @@ if(args.encoding == 0):
 elif(args.encoding == 1):
     transform = encodings.voxel_grids_transform
     encoding = "voxel_grid"
-    checkpoint_file = "VoxelGrids"
+    checkpoint_file = "EventBins"
 elif(args.encoding == 2):
     transform = encodings.dct_transform
     encoding = "dct"
@@ -65,10 +65,10 @@ elif(args.encoding == 3):
 elif(args.encoding == 4):
     transform = encodings.interpolated_voxel_grid_transform
     encoding = "interp_voxel_grid"
-    checkpoint_file = "InterpolatedVoxelGrids"
+    checkpoint_file = "PolarizedVoxelGrids"
 
 # Model type
-if(args.model > 3):
+if(args.model > 2):
     sys.exit(f"Error, incorrect model type: {args.model}")
 if(args.model == 0):
     model = SNNModel()
@@ -76,9 +76,6 @@ if(args.model == 0):
 elif(args.model == 1):
     model = WaveletModel()
     model_type = "FrontEndWaveletSNN"
-elif(args.model == 2):
-    model = WaveletPerceptronModel()
-    model_type = "FrontEndWaveletPerceptronSNN"
 else:
     model = IntegratedWaveletBlockModel()
     model_type = "IntegratedWaveletSNN"

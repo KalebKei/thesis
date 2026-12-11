@@ -236,7 +236,6 @@ class SNNModel_CIFAR(nn.Module):
             "layer3fr": layer3_fr,
             "outputfr": output_fr,
         }
-    
 
 class SNNModel_Gesture(nn.Module):
     def __init__(self, num_classes=11, beta=0.9):

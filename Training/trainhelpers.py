@@ -16,13 +16,13 @@ from matplotlib.ticker import MaxNLocator
 
 import numpy as np
 
-def match_dir(encoding, model_type="SNN"):
+def match_encoding(encoding):
     checkpoint_file = ""
 
     if(encoding == "spike_train"): 
         checkpoint_file = "SpikeTrain"
     elif(encoding == "voxel_grid"):
-        checkpoint_file = "VoxelGrids"
+        checkpoint_file = "EventBins"
     elif(encoding == "dct"):
         checkpoint_file = "DCT"
     elif(encoding == "trunc_dct"):
@@ -30,7 +30,26 @@ def match_dir(encoding, model_type="SNN"):
     elif(encoding == "aggr_dct"):
         checkpoint_file = "AggressiveDCT"
     elif(encoding == "interp_voxel_grid"):
-        checkpoint_file = "InterpolatedVoxelGrids"
+        checkpoint_file = "PolarizedVoxelGrid"
+    else:
+        print("Invalid encoding type: ", encoding)
+    return f"{checkpoint_file}"
+
+def match_dir(encoding, model_type="SNN"):
+    checkpoint_file = ""
+
+    if(encoding == "spike_train"): 
+        checkpoint_file = "SpikeTrain"
+    elif(encoding == "voxel_grid"):
+        checkpoint_file = "EventBins"
+    elif(encoding == "dct"):
+        checkpoint_file = "DCT"
+    elif(encoding == "trunc_dct"):
+        checkpoint_file = "TruncatedDCT"
+    elif(encoding == "aggr_dct"):
+        checkpoint_file = "AggressiveDCT"
+    elif(encoding == "interp_voxel_grid"):
+        checkpoint_file = "PolarizedVoxelGrid"
     else:
         print("Invalid encoding type: ", encoding)
     return f"{model_type}/{checkpoint_file}"
@@ -698,7 +717,7 @@ def plot_early_exit(results, history, filename_ext="", debug=False):
         if value != ""
     )
 
-    title = f"{dataset} | {model_type} | {encoding}"
+    title = f"{dataset} | {model_type} | {match_encoding(encoding)}"
 
     def format_axis(ax, plot_title, ylabel):
         ax.set_title(plot_title)
